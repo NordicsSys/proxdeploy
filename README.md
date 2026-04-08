@@ -18,6 +18,64 @@ Production-oriented CLI for creating, listing, and destroying **KVM** guests on 
 - Logging at **INFO** / **DEBUG** / **ERROR** (`--debug` or `-v` for sanitized API traces)
 - **`--no-color`** / **`NO_COLOR`** for log-friendly output; explicit **exit codes** for automation
 
+## Demo
+
+### Deploy a VM
+
+```
+$ python cli.py deploy -t templates/docker.yaml
+
+Target API: https://pve.example.com:8006  (node: pve)
+Template:   docker.yaml  →  VM name 'docker-host'
+Resources:  4096 MB RAM, 4 cores, 40 GB disk
+OS image:   debian-12-genericcloud-amd64 (used as disk source reference)
+Cloud-init: user=admin, ssh_keys=1, ip=dhcp
+Script:     scripts/install_docker.sh
+  ✓ Created VM ID 101
+  ✓ Cloud-init config applied
+  ✓ Started VM 101 (docker-host)
+  ✓ Provisioning finished on 10.0.0.101
+```
+
+### Dry run (no changes made)
+
+```
+$ python cli.py deploy -t templates/docker.yaml --dry-run
+
+Target API: https://pve.example.com:8006  (node: pve)
+Template:   docker.yaml  →  VM name 'docker-host'
+Resources:  4096 MB RAM, 4 cores, 40 GB disk
+Cloud-init: user=admin, ssh_keys=1, ip=dhcp
+Script:     scripts/install_docker.sh
+  ✓ Dry-run complete — plan is valid. No changes made.
+```
+
+### List VMs on a node
+
+```
+$ python cli.py list
+
+Listing VMs on https://pve.example.com:8006 node=pve
+------------------------------------------------------------------------
+VMID     NAME                     STATUS       MEM(MB)    CPUS   PID
+------------------------------------------------------------------------
+100      docker-host              running      4096       4      18923
+101      nginx-proxy              running      2048       2      19450
+102      dev-ubuntu               stopped      1024       1      -
+```
+
+### Destroy a VM
+
+```
+$ python cli.py destroy --vmid 102
+
+Target: https://pve.example.com:8006 node=pve, VM 102
+  VM 102: name='dev-ubuntu', status=stopped
+Destroy VM 102 ('dev-ubuntu') on node pve? This cannot be undone [y/N]: y
+  Destroying VM 102 (purge=True)...
+  ✓ VM 102 (dev-ubuntu) destroyed
+```
+
 ## Requirements
 
 - Python 3.9+
