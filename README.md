@@ -1,6 +1,6 @@
-# ProxDeploy
+# ProxDeploy — Proxmox VE VM Deployment CLI
 
-Production-oriented CLI for creating, listing, and destroying **KVM** guests on **Proxmox VE** using YAML configuration and templates.
+Create, provision, and manage KVM virtual machines on Proxmox VE via YAML config and templates. Supports cloud-init, SSH provisioning, dry-run, and full API resilience.
 
 ## Features
 
