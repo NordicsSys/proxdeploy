@@ -1,0 +1,6 @@
+# Minimal Ubuntu-style footprint (no post-install script; os_image reserved for future import)
+name: basic-ubuntu
+memory: 2048
+cores: 2
+disk: 32
+os_image: ubuntu-22.04-server-cloudimg-amd64

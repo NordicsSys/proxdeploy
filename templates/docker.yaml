@@ -1,0 +1,7 @@
+# Docker host — provision with scripts/install_docker.sh after boot
+name: docker-host
+memory: 8192
+cores: 4
+disk: 64
+os_image: debian-12-genericcloud-amd64
+script: scripts/install_docker.sh

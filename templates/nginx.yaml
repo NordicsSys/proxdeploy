@@ -1,0 +1,7 @@
+# Nginx edge VM
+name: nginx-edge
+memory: 2048
+cores: 2
+disk: 16
+os_image: debian-12-genericcloud-amd64
+script: scripts/install_nginx.sh
