@@ -1,6 +1,12 @@
 # ProxDeploy — Proxmox VE VM Deployment CLI
 
-Create, provision, and manage KVM virtual machines on Proxmox VE via YAML config and templates. Supports cloud-init, SSH provisioning, dry-run, and full API resilience.
+Create, provision, and manage KVM virtual machines on Proxmox VE via YAML config and templates. Supports cloud-init, SSH provisioning, dry-run, and configurable retry/timeout handling.
+
+## What this solves
+
+Repeated VM setup becomes a configuration-driven workflow: define a template, inspect the dry run, and provision through the Proxmox API. This project demonstrates Python CLI development, infrastructure automation, and SSH integration.
+
+[Developer portfolio](https://nikaj.dev) · [Discuss infrastructure automation](mailto:contact@nikaj.dev)
 
 ## Features
 
